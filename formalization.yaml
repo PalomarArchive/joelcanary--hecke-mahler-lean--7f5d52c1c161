@@ -1,0 +1,153 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+
+version: "v0.4"
+
+project:
+  name: "Linear independence of Hecke-Mahler values at multiplicatively dependent points"
+  description: >-
+    For theta in (0, 1), the Hecke-Mahler series is h(z) = sum over k >= 1 of floor(k theta) z^k. This project
+    proves that for every irrational theta in (0, 1) and all integers B >= 2 and t >= 1, the numbers 1, h(B^-t)
+    and h(B^-(t+1)) are linearly independent over the rationals. The two points are multiplicatively dependent and
+    nothing is assumed about the continued fraction of theta. As a corollary, with S(s) = sum over n >= 1 of
+    2^(-s floor(n log_2 3)), the numbers 1, S(s), S(s+1) are linearly independent over the rationals for every
+    s >= 1; the irrationality of log_2 3 is proved along the way. The proof is elementary: z f(z) = (1 - z) h(z)
+    with f(z) = sum of z^floor(n alpha), alpha = 1/theta; Farey neighbours p/q < alpha < p'/q' with mediant below
+    alpha and p' - p arbitrarily large, obtained by the Stern-Brocot descent; the integrality of
+    (B^(up) - 1) g(B^-u) for the rational approximant g; an explicit common multiple of B^(tp) - 1 and
+    B^((t+1)p) - 1 below 2 B^(2tp); and a size argument.
+  authors:
+    - "Joel Cruz Cabrera"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Joel Cruz Cabrera"
+
+sources:
+  - title: "Über eine Klasse reeller transzendenter Zahlen mit explizit angebbarer g-adischer und Kettenbruch-Entwicklung"
+    authors:
+      - "Peter Bundschuh"
+    id: "https://doi.org/10.1515/crll.1980.318.110"
+    type: "article"
+    location: "J. reine angew. Math. 318 (1980), 110-119."
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Studies the numbers sum (g - 1) g^(-floor(j beta)), which are values of the series f of this project at
+      z = 1/g. Its algebraic independence result at distinct g assumes unbounded partial quotients.
+  - title: "On the Diophantine nature of the elements of Cantor sets arising in the dynamics of contracted rotations"
+    authors:
+      - "Yann Bugeaud"
+      - "Dong Han Kim"
+      - "Michel Laurent"
+      - "Arnaldo Nogueira"
+    id: "https://doi.org/10.2422/2036-2145.202001_008"
+    type: "article"
+    location: "Ann. Sc. Norm. Super. Pisa Cl. Sci. (5) 22 (2021), 1691-1704; arXiv:2001.00380, Theorems 2 and 3."
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      Linear independence of 1, xi_0, xi_1 for Sturmian numbers with the same base and slope; the closest
+      precedent, with an elementary method similar to the one formalized here.
+  - title: "On the transcendence of a series related to Sturmian words"
+    authors:
+      - "Florian Luca"
+      - "Joël Ouaknine"
+      - "James Worrell"
+    id: "https://doi.org/10.2422/2036-2145.202211_007"
+    type: "article"
+    location: "Ann. Sc. Norm. Super. Pisa Cl. Sci. (5) 26 (2025), 2363-2393; arXiv:2204.08268."
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Results at several points require multiplicatively independent bases."
+  - title: "Transcendence and continued fraction expansion of values of Hecke-Mahler series"
+    authors:
+      - "Yann Bugeaud"
+      - "Michel Laurent"
+    id: "https://doi.org/10.4064/aa220323-18-1"
+    type: "article"
+    location: "Acta Arith. 209 (2023), 59-90."
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Survey of the arithmetic of values of Hecke-Mahler series at a single point."
+
+classification:
+  arxiv:
+    - "math.NT"
+  msc2020:
+    - "11J72"
+    - "11J70"
+    - "68R15"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Claude Opus 5.5"
+      framework: "Claude Code"
+  notes: >-
+    The statement and its proof were first proposed by Claude Code and checked by the human author, who wrote the
+    accompanying manuscript with the assistant's help. Claude Code wrote all of the Lean code and drafted these
+    metadata. The human author directed the work and is responsible for the submission.
+
+review:
+  status: "unchecked"
+  notes: >-
+    No separate human review of the Lean code has been made before submission. Mechanical checks: a build without
+    warnings other than the three placeholders of Challenge.lean; the axioms of the three compared theorems are
+    propext, Classical.choice and Quot.sound; the Challenge statements and definitions were checked to coincide
+    with the proved ones by elaborating them against Solution.
+
+status:
+  scope: >-
+    The theorem for every irrational theta in (0, 1) and all B >= 2, t >= 1, the convergence of the series, and the
+    corollary for S(s). Nothing is claimed about algebraic independence, about more than two points, or about
+    transcendence.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - description: "For irrational theta in (0, 1) and integers B >= 2, t >= 1, the numbers 1, h(B^-t), h(B^-(t+1)) are linearly independent over Q."
+      declaration: "HeckeMahler.hecke_mahler_linearIndependent"
+      file: "HeckeMahler/Theorem.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - description: "With S(s) = sum over n >= 1 of 2^(-s floor(n log_2 3)), the numbers 1, S(s), S(s+1) are linearly independent over Q for s >= 1."
+      declaration: "HeckeMahler.S_linearIndependent"
+      file: "HeckeMahler/Corollary.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+    - description: "The series of h(z) converges for 0 < theta < 1 and 0 <= z < 1."
+      declaration: "HeckeMahler.summable_H"
+      file: "HeckeMahler/Generating.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+fidelity:
+  notes: >-
+    H theta z is the tsum over all natural k of floor(k theta) z^k, with Int.floor; the term k = 0 vanishes.
+    summable_H shows that for the parameters of the theorem this tsum is the sum of a convergent series. The
+    points are ((B : R)^t)^-1 and ((B : R)^(t+1))^-1. Linear independence over Q is Mathlib's LinearIndependent Q
+    for the family ![1, H theta z1, H theta z2] of real numbers. S s is the tsum over natural n of
+    2^(-(s floor((n + 1) log_2 3))) with an integer power; if that series did not converge the tsum would be 0,
+    which the conclusion excludes, and the proof shows S s = f(2^-s) for a convergent series f.
+
+alignment:
+  namespaces:
+    - "HeckeMahler"
+  statements:
+    - source: "Main theorem: 1, h(B^-t), h(B^-t-1) linearly independent over Q"
+      lean: "HeckeMahler.hecke_mahler_linearIndependent"
+      module: "Solution"
+      status: "proved"
+    - source: "Corollary: 1, S(s), S(s+1) linearly independent over Q"
+      lean: "HeckeMahler.S_linearIndependent"
+      module: "Solution"
+      status: "proved"
+
+acknowledgements: >-
+  Thanks to the authors of Lean 4 and Mathlib.
