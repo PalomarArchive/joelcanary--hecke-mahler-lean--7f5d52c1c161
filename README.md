@@ -13,7 +13,7 @@ continued fraction of `θ`.
 |---|---|---|
 | The series of `h_θ(z)` converges for `0 ≤ z < 1` | `HeckeMahler.summable_H` | `HeckeMahler/Generating.lean` |
 | `1, h_θ(B^{-t}), h_θ(B^{-t-1})` are linearly independent over `ℚ` | `HeckeMahler.hecke_mahler_linearIndependent` | `HeckeMahler/Theorem.lean` |
-| With `S(s) = ∑_{n ≥ 1} 2^{-s⌊n log₂ 3⌋}`: `1, S(s), S(s+1)` are linearly independent over `ℚ` for `s ≥ 1` | `HeckeMahler.S_linearIndependent` | `HeckeMahler/Corollary.lean` |
+| With `S(s) = ∑_{n ≥ 1} 2^{-s⌊n log₂ 3⌋}`: `1, S(s), S(s+1)` are linearly independent over `ℚ` for every integer `s ≥ 1` | `HeckeMahler.S_linearIndependent` | `HeckeMahler/Corollary.lean` |
 
 The statements, with the two definitions they use, are in [`Challenge.lean`](Challenge.lean);
 [`Solution.lean`](Solution.lean) imports the proofs. No `sorry`, no `native_decide`; every result depends only on

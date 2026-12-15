@@ -10,7 +10,7 @@ project:
     and h(B^-(t+1)) are linearly independent over the rationals. The two points are multiplicatively dependent and
     nothing is assumed about the continued fraction of theta. As a corollary, with S(s) = sum over n >= 1 of
     2^(-s floor(n log_2 3)), the numbers 1, S(s), S(s+1) are linearly independent over the rationals for every
-    s >= 1; the irrationality of log_2 3 is proved along the way. The proof is elementary: z f(z) = (1 - z) h(z)
+    integer s >= 1; the irrationality of log_2 3 is proved along the way. The proof is elementary: z f(z) = (1 - z) h(z)
     with f(z) = sum of z^floor(n alpha), alpha = 1/theta; Farey neighbours p/q < alpha < p'/q' with mediant below
     alpha and p' - p arbitrarily large, obtained by the Stern-Brocot descent; the integrality of
     (B^(up) - 1) g(B^-u) for the rational approximant g; an explicit common multiple of B^(tp) - 1 and
@@ -126,7 +126,7 @@ status:
       comparator_config: "comparator.json"
       sorry_count: 0
       axioms: ["propext", "Classical.choice", "Quot.sound"]
-    - description: "With S(s) = sum over n >= 1 of 2^(-s floor(n log_2 3)), the numbers 1, S(s), S(s+1) are linearly independent over Q for s >= 1."
+    - description: "With S(s) = sum over n >= 1 of 2^(-s floor(n log_2 3)), the numbers 1, S(s), S(s+1) are linearly independent over Q for every integer s >= 1."
       declaration: "HeckeMahler.S_linearIndependent"
       file: "HeckeMahler/Corollary.lean"
       comparator_config: "comparator.json"

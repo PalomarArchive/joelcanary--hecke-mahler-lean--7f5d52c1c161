@@ -12,7 +12,7 @@ public import HeckeMahler.MainF
 /-!
 # Corollary: `S(s) = ∑_{n ≥ 1} 2^{-s ⌊n log₂ 3⌋}`
 
-`1, S(s), S(s+1)` are linearly independent over `ℚ` for every `s ≥ 1`.
+`1, S(s), S(s+1)` are linearly independent over `ℚ` for every integer `s ≥ 1`.
 -/
 
 @[expose] public section
@@ -99,7 +99,7 @@ theorem S_eq (s : ℕ) : S s = F (Real.logb 2 3) ((2 : ℝ) ^ s)⁻¹ := by
       ((s * ⌊((n : ℝ) + 1) * Real.logb 2 3⌋₊ : ℕ) : ℤ) by push_cast; ring,
     zpow_neg, zpow_natCast, pow_mul, inv_pow]
 
-/-- **Corollary.** `1, S(s), S(s+1)` are linearly independent over `ℚ` for `s ≥ 1`. -/
+/-- **Corollary.** `1, S(s), S(s+1)` are linearly independent over `ℚ` for every integer `s ≥ 1`. -/
 theorem S_linearIndependent {s : ℕ} (hs : 1 ≤ s) :
     LinearIndependent ℚ ![(1 : ℝ), S s, S (s + 1)] := by
   apply linIndep_of_int

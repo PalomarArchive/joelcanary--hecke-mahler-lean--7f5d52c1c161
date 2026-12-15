@@ -18,7 +18,7 @@ points with multiplicatively independent bases, or unbounded partial quotients o
   the numbers `1`, `h_θ(B^{-t})` and `h_θ(B^{-t-1})` are linearly independent over `ℚ`.
   The two points are multiplicatively dependent, and no condition on the continued fraction of `θ` is assumed.
 * `S_linearIndependent`: with `S(s) = ∑_{n ≥ 1} 2^{-s ⌊n log₂ 3⌋}`, the numbers `1`, `S(s)`, `S(s+1)` are
-  linearly independent over `ℚ` for every `s ≥ 1`.
+  linearly independent over `ℚ` for every integer `s ≥ 1`.
 * `summable_H`: the series defining `h_θ(z)` converges for `0 ≤ z < 1`, so `H θ z` is its actual sum.
 
 The proof is elementary: Farey neighbours of `1/θ`, a periodicity giving integrality of
@@ -49,7 +49,7 @@ theorem hecke_mahler_linearIndependent {θ : ℝ} (hθ : Irrational θ) (hθ0 : 
 noncomputable def S (s : ℕ) : ℝ :=
   ∑' n : ℕ, (2 : ℝ) ^ (-((s : ℤ) * ⌊((n : ℝ) + 1) * Real.logb 2 3⌋))
 
-/-- **Corollary.** `1, S(s), S(s+1)` are linearly independent over `ℚ` for every `s ≥ 1`. -/
+/-- **Corollary.** `1, S(s), S(s+1)` are linearly independent over `ℚ` for every integer `s ≥ 1`. -/
 theorem S_linearIndependent {s : ℕ} (hs : 1 ≤ s) :
     LinearIndependent ℚ ![(1 : ℝ), S s, S (s + 1)] := by
   sorry
